@@ -3,7 +3,7 @@
 
   inputs = {
     # Nixpkgs
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     # Unstable nixpkgs, used only where a module needs it (e.g. Jovian/SteamOS on steammachine)
     unstable-nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     # Jovian-NixOS (SteamOS-like Steam Deck UI/gamescope session, used by steammachine)
