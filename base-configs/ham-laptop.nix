@@ -13,7 +13,6 @@
 
     # Enable "Silent boot"
     consoleLogLevel = 3;
-    initrd.verbose = false;
     kernelParams = [
       "quiet"
       "splash"
@@ -33,7 +32,6 @@
     tmux
   ];
   systemd.enableEmergencyMode = true;
-  boot.initrd.systemd.enable = true;
   boot.initrd.systemd.emergencyAccess = "$y$j9T$6GwTquCtnA..a0Q3twb5q.$KfIKAmpzRIpg28AFswEF41TPpqmmGPjO8poC7sPNIK4";
   boot.loader.systemd-boot.enable = true;
   boot.loader.systemd-boot.configurationLimit = 2;
@@ -45,6 +43,12 @@
 
   # Enable the COSMIC desktop environment
   services.desktopManager.cosmic.enable = true;
+
+  # Log straight into COSMIC as operator on boot
+  services.displayManager.autoLogin = {
+    enable = true;
+    user = "operator";
+  };
 
   services.system76-scheduler.enable = true;
   environment.sessionVariables.COSMIC_DATA_CONTROL_ENABLED = 1;

@@ -13,8 +13,6 @@
   # Boot & Kernel    #
   ####################
   boot = {
-    initrd.systemd.enable = true;
-    initrd.verbose = false;
     kernelModules = [ "cec" ];
     loader.systemd-boot.enable = true;
     loader.systemd-boot.configurationLimit = 2;

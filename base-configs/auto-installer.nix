@@ -31,7 +31,7 @@
     pkgs.newt # whiptail, for the ncurses progress gauge
     # disko's CLI, baked into the image so partitioning doesn't depend on
     # being able to resolve github: at boot.
-    inputs.disko.packages.${pkgs.system}.default
+    inputs.disko.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   systemd.services.auto-install = {

@@ -19,7 +19,6 @@
         "usbhid" "uas" "sd_mod" "sdhci_pci" "hid_magicmouse"
       ];
       kernelModules = [ ];
-      verbose = false;
     };
 
     kernelModules = [ "kvm-intel" "i2c-dev" "ddcci_backlight" ];
@@ -105,7 +104,11 @@
   # ── AirPlay receiver ────────────────────────────────────────────────
   services.avahi = {
     enable = true;
-    publish = { enable = true; userServices = true; };
+    settings.publish = {
+      disable-publishing = false;
+      disable-user-service-publishing = false;
+      publish-addresses = true;
+    };
   };
 
   # AirPlay 2 timing daemon (needs root for ports 319/320)

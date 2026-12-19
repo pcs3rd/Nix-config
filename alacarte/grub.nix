@@ -7,7 +7,6 @@ boot.loader = {
      enable = true;
      timeoutStyle = "hidden";
      efiSupport = true;
-     version = 3;
   };
 };
 }

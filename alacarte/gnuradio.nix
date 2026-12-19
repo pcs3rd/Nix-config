@@ -10,8 +10,8 @@
         pkgs.carla
         pkgs.hamtransfer
         pkgs.tlf
-        pkgs.soundmodem
-        pkgs.grig
+        # pkgs.soundmodem  # removed from nixpkgs (unmaintained, gtk2)
+        # pkgs.grig  # removed from nixpkgs (depended on GTK 2)
         pkgs.wsjtx
         pkgs.gpredict
         pkgs.gqrx

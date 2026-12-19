@@ -1,9 +1,9 @@
 
 { outputs, inputs, lib, config, pkgs, modulesPath, ... }:{
 # I do not care about security for this device it sits in the car, with no internet access, and will only do ham radio.
-services.mingetty.autologinUser = "operator";
+services.getty.autologinUser = "operator";
     # Some more help text.
-    services.mingetty.helpLine =
+    services.getty.helpLine =
       ''
         Property of Raymond Dean, KC3ZXI. 
         This device is immutable. Changes will not persist reboots.

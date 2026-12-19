@@ -62,9 +62,9 @@
   networking.useDHCP = lib.mkDefault true;
   networking.networkmanager.enable = true;
 
-  services.xserver.desktopManager.phosh.enable = true;
-  services.xserver.desktopManager.phosh.user = "operator";
-  services.xserver.desktopManager.phosh.group = "100";
+  services.desktopManager.phosh.enable = true;
+  services.desktopManager.phosh.user = "operator";
+  services.desktopManager.phosh.group = "100";
   nixpkgs.hostPlatform = lib.mkDefault "aarch64-linux";
 
 }

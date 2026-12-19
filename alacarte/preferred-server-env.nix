@@ -3,7 +3,6 @@
   environment.variables = {
     "EDITOR" = "nano";
   };
-  services.openssh.permitRootLogin = "prohibit-password";
   nixpkgs.config.allowUnfree = true;
   services.davfs2.enable = true;
   documentation.enable = false; # documentation of packages
@@ -36,7 +35,7 @@
         #];
     };
     networking.firewall.trustedInterfaces = [ "tailscale0" ]; # Trust tailscale0
-    nix.allowedUsers = [ "@wheel" ];
+    nix.settings.allowed-users = [ "@wheel" ];
     security.auditd.enable = true;
     security.audit.enable = true;
     security.audit.rules = [
@@ -63,9 +62,12 @@
     services.openssh = {
         ports = [99 ];
         enable = true;
-        passwordAuthentication = true;
         allowSFTP = true; # Don't set this if you need sftp
-        challengeResponseAuthentication = false;
+        settings = {
+          PermitRootLogin = "prohibit-password";
+          PasswordAuthentication = true;
+          KbdInteractiveAuthentication = false;
+        };
         extraConfig = ''
         AllowTcpForwarding yes
         X11Forwarding no

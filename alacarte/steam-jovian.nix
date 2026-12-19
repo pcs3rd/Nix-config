@@ -203,8 +203,8 @@
       # &&, so wrap the two steamosctl calls in an actual script instead.
       exec = "${writeShellScript "return-to-gaming-mode" ''
         set -e
-        ${steamos-manager}/bin/steamosctl set-default-login-mode game
-        ${steamos-manager}/bin/steamosctl switch-to-game-mode
+        ${jovianPackages.steamos-manager}/bin/steamosctl set-default-login-mode game
+        ${jovianPackages.steamos-manager}/bin/steamosctl switch-to-game-mode
       ''}";
       terminal = false;
       categories = [ "System" ];
@@ -269,9 +269,10 @@
   # without typing an IP.
   services.avahi = {
     enable = true;
-    publish = {
-      enable = true;
-      userServices = true;
+    settings.publish = {
+      disable-publishing = false;
+      disable-user-service-publishing = false;
+      publish-addresses = true;
     };
   };
 }

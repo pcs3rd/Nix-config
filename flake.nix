@@ -17,7 +17,7 @@
     # Impermanence
     impermanence.url = "github:nix-community/impermanence";
     # Home-manager
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     # Mobile-nixos
     mobile-nixos = {
@@ -30,11 +30,6 @@
     # Dynamik hostnames
     dynamik.url = "github:pcs3rd/dynamik";
 
-    # ISO builder, used for the steammachine auto-install image
-    nixos-generators = {
-      url = "github:nix-community/nixos-generators";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs = {
@@ -47,7 +42,6 @@
     disko,
     mobile-nixos,
     nixos-hardware,
-    nixos-generators,
     dynamik,
     ...
   } @ inputs: let
@@ -65,15 +59,25 @@
     # host's own architecture and disk device straight out of its already-
     # defined config, so there's nothing to duplicate per host.
     # Usage: nix build .#packages.<system>.<hostname>-installer-iso
-    mkAutoInstallIso = hostname: nixos-generators.nixosGenerate {
-      system = self.nixosConfigurations.${hostname}.pkgs.stdenv.hostPlatform.system;
-      format = "install-iso";
+    # (nixos-generators was deprecated upstream once ISO building moved into
+    # nixpkgs, so this builds the installer directly with nixosSystem.)
+    mkAutoInstallIso = hostname: (nixpkgs.lib.nixosSystem {
       specialArgs = {
         inherit inputs outputs self hostname;
         diskDevice = self.nixosConfigurations.${hostname}.config.disko.devices.disk.system.device;
       };
-      modules = [ ./base-configs/auto-installer.nix ];
-    };
+      modules = [
+        "${nixpkgs}/nixos/modules/installer/cd-dvd/installation-cd-base.nix"
+        ({ lib, ... }: {
+          nixpkgs.hostPlatform = self.nixosConfigurations.${hostname}.pkgs.stdenv.hostPlatform.system;
+          # same as the old nixos-generators install-iso format: bring up
+          # wifi and sshd at boot
+          systemd.services.wpa_supplicant.wantedBy = lib.mkForce [ "multi-user.target" ];
+          systemd.services.sshd.wantedBy = lib.mkForce [ "multi-user.target" ];
+        })
+        ./base-configs/auto-installer.nix
+      ];
+    }).config.system.build.isoImage;
 
     # Builds one installer ISO per host, grouped under packages.<system> to
     # match each host's own architecture (so an aarch64 host gets an aarch64

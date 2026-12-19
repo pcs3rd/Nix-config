@@ -12,8 +12,10 @@
   ##############################
   services.grafana = {
     enable = true;
-    port = 8888;
-    addr = "0.0.0.0";
+    settings.server = {
+      http_port = 8888;
+      http_addr = "0.0.0.0";
+    };
     dataDir = "/stateful/grafana";
   };
 
