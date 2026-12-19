@@ -15,8 +15,9 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
   };
+  # JACK apps: run them through `pw-jack <app>` (replaces the deprecated pipewire jack.enable)
+  environment.systemPackages = [ pkgs.pipewire.jack ];
 
   networking.networkmanager.enable = true;
   time.timeZone = "America/New_York";

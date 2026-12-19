@@ -10,13 +10,12 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    # If you want to use JACK applications, uncomment the following
-    jack.enable = true;
   };
   boot.loader.grub.enable = false;
   boot.loader.generic-extlinux-compatible.enable = true;
 
   environment.systemPackages = with pkgs; [
+    pipewire.jack # pw-jack wrapper for JACK apps (replaces deprecated pipewire jack.enable)
     nano
     git 
   ];

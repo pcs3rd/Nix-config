@@ -90,7 +90,6 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
 
     # bigger jitter buffer for phone → iMac Bluetooth audio
     wireplumber.extraConfig."51-bt-latency" = {
@@ -144,6 +143,7 @@
 
   # ── Packages ────────────────────────────────────────────────────────
   environment.systemPackages = with pkgs; [
+    pipewire.jack # pw-jack wrapper for JACK apps (replaces deprecated pipewire jack.enable)
     shairport-sync-airplay2
     nqptp
     ddcutil

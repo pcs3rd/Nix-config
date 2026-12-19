@@ -55,7 +55,6 @@
     enable = true;
     alsa.enable = true;
     alsa.support32Bit = true;
-    jack.enable = true;
     pulse.enable = true;
     wireplumber.enable = true;
   };
@@ -81,6 +80,7 @@
   #############
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
   environment.systemPackages = with pkgs; [
+    pipewire.jack # pw-jack wrapper for JACK apps (replaces deprecated pipewire jack.enable)
     git
     libcec
     tmux

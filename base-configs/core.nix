@@ -6,9 +6,9 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    # If you want to use JACK applications, uncomment the following
-    jack.enable = true;
   };
+  # JACK apps: run them through `pw-jack <app>` (replaces the deprecated pipewire jack.enable)
+  environment.systemPackages = [ pkgs.pipewire.jack ];
   users.users = {
     operator = {
       isNormalUser = true;

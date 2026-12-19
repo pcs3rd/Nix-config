@@ -37,6 +37,7 @@
   };
 
   environment.systemPackages = with pkgs; [
+    pipewire.jack # pw-jack wrapper for JACK apps (replaces deprecated pipewire jack.enable)
     google-chrome
     tmux
     vscode
@@ -59,8 +60,6 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    # If you want to use JACK applications, uncomment the following
-    jack.enable = true;
   };
 # Network
   networking.networkmanager.enable = true;

@@ -28,6 +28,7 @@
 
   };
   environment.systemPackages = with pkgs; [ 
+    pipewire.jack # pw-jack wrapper for JACK apps (replaces deprecated pipewire jack.enable)
     git 
     tmux
   ];
@@ -60,8 +61,6 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    # If you want to use JACK applications, uncomment the following
-    jack.enable = true;
   };
 
   users.users = {
